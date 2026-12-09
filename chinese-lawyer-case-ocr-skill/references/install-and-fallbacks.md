@@ -39,7 +39,7 @@ python3 "$SKILL/scripts/paddleocr_extract.py" "<案卷文件夹>"
 已知两点：
 
 - 落款、签章页那种宽字距竖排职务栏，PaddleOCR 可能整列漏掉姓名（`careful` 档渲染倍率低于 300dpi 底稿的原生倍率）。这类页标为人工核对，不硬灌文字层。
-- Paddle 成果体积常涨 3—4 倍。收尾可用 `gs -sDEVICE=pdfwrite -dColorImageResolution=200 -dColorImageFilter=/DCTEncode -dJPEGQ=88` 重编码，文字层与页数不变；先另存验收，再决定是否替换。
+- Paddle 成果体积常涨 3—4 倍。收尾可用 `gs -sDEVICE=pdfwrite -o "压缩后.pdf" -dColorImageResolution=200 -dColorImageFilter=/DCTEncode -dJPEGQ=88 "输入.pdf"` 重编码，文字层与页数不变；先另存验收，再决定是否替换。
 
 ## 失败处理
 
