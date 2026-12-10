@@ -29,6 +29,8 @@ python3 "$SKILL/scripts/ocr_case_pdfs.py" "<案卷文件夹>" --profile balanced
 - `<原名>_OCR.md`：按页提取的文本。
 - `OCR质检报告.md`：失败项和低文本页。
 
+使用 `paddleocr_extract.py` 时，实际产物为每个输入对应的 `<原名>_Paddle.txt`、`<原名>_Paddle.json`，以及 `PaddleOCR质检报告.md`；该路线只生成文本和 JSON，不替代可搜索 PDF。
+
 中间 PDF、缓存和日志只使用系统临时目录或 `~/.case-pdf-ocr/` 的全局依赖缓存，不在案卷目录保留过程文件夹。
 
 ## PaddleOCR 增强
