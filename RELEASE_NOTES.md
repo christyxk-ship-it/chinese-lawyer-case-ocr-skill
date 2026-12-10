@@ -1,5 +1,12 @@
 # 发布说明
 
+## 2026-12-08 维护记录
+
+- 两条路线升级 pypdf 至 7.2.0、pypdfium2 至 5.15.2、reportlab 至 5.1.2。基础路线的 NumPy 升至 2.5.5，Paddle 路线保留 2.3.5。隔离环境的两轮回归均通过 16 项测试，包含合成扫描件 OCR；Paddle 路线另通过依赖安装预检。
+- CodeQL 工作流的 init 与 analyze 同步升至 4.39.5。
+- 已安装旧版 Tesseract 的用户建议升级到 5.5.5，该版修复 9 条安全公告。[Tesseract 发布说明](https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.5)
+- Ghostscript 10.08.0 已修复 CVE-2026-110133、CVE-2026-112922 和 CVE-2026-125396。CVE-2026-101258 已有 Linux 发行版补丁，尚未确认 Homebrew 版本包含修复，仍只处理来源可信的案卷。[Artifex 修复清单](https://ghostscript.com/releases/cve/) · [Debian 安全跟踪](https://security-tracker.debian.org/tracker/CVE-2026-101258) · [Homebrew 配方](https://formulae.brew.sh/formula/ghostscript)
+
 ## v0.4.4
 
 - 将两条路线的 `pypdf` 从 6.21.2 升级到 6.21.4：修复 10-30 新登记的 7 条高危公告（GHSA-5849-834g-hvw5、GHSA-cggf-277g-3q54、GHSA-mfr5-77xh-9j7h、GHSA-42gh-23hr-vphw、GHSA-4vqv-7265-gm2w、GHSA-62m5-6wh8-28x7、GHSA-x3rh-gjgm-fmqc，都是畸形 PDF 可让程序死循环、长时间运行或占用大内存），GitHub 安全公告库与 PyPI 漏洞库条数一致，后者对 6.21.4 不再登记任何漏洞。
