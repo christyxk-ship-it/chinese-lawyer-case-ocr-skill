@@ -1,5 +1,5 @@
 numpy==2.5.5
-pypdf==7.2.0
-pypdfium2==5.15.2
+pypdf==7.4.2
+pypdfium2==5.16.1
 Pillow==13.0.0
-reportlab==5.1.2
+reportlab==5.2.0
